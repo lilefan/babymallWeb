@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="org.summer.dao.GoodsMapper">
+    <resultMap id="gdMap" type="org.summer.entity.Goods">
+        <id property="goodsid" column="goodsid"/>
+        <result property="goodsName" column="goodsName"/>
+        <result property="goodsPrice" column="goodsPrice"/>
+        <result property="goodsNum" column="goodsNum"/>
+        <result property="goodsSales" column="goodsSales"/>
+        <result property="goodsSort" column="goodsSort"/>
+        <result property="cover" column="cover"/>
+        <result property="goodsDetail" column="goodsDetail"/>
+        <result property="goodsLabel" column="goodsLabel"/>
+    </resultMap>
+
+    <!--插入数据-->
+    <insert id="insert" parameterType="org.summer.entity.Goods">
+        insert into goods (goodsName,goodsPrice,goodsNum,goodsSales,goodsSort,cover,goodsDetail,goodsLabel) values (#{goodsName},#{goodsPrice},#{goodsNum},#{goodsSales},#{goodsSort},#{cover},#{goodsDetail},#{goodsLabel})
+    </insert>
+    <!--    删除数据-->
+    <delete id="delete" parameterType="int">
+        delete from goods where goodsid = #{goodsid}
+    </delete>
+    <!--    更新数据-->
+    <update id ="update" parameterType="org.summer.entity.Goods">
+        update goods set goodsName=#{goodsName},goodsPrice=#{goodsPrice},goodsNum=#{goodsNum},goodsSales=#{goodsSales},goodsSort=#{goodsSort},cover=#{cover},goodsDetail=#{goodsDetail},goodsLabel=#{goodsLabel} where goodsid=#{goodsid}
+    </update>
+
+    <!-- 增加销量并减少库存 -->
+    <update id="incSalesAndDecStock" parameterType="map">
+        update goods set goodsSales = goodsSales + #{count}, goodsNum = goodsNum - #{count} where goodsid = #{goodsid} and goodsNum &gt;= #{count}
+    </update>
+    <!-- 单独更新销量和库存（可选） -->
+    <update id="updateSalesAndStock" parameterType="org.summer.entity.Goods">
+        update goods set goodsSales = #{goodsSales}, goodsNum = #{goodsNum} where goodsid = #{goodsid}
+    </update>
+
+    <!--查询所有-->
+    <select id="findAll" resultMap="gdMap">
+        select *, goodsDetail, goodsLabel from goods
+    </select>
+
+    <!--分页查询-->
+    <select id="findByPage" resultMap="gdMap">
+        select *, goodsDetail from goods limit #{start},#{size}
+    </select>
+
+    <!--商品详情-->
+    <select id="findById" resultMap="gdMap">
+        select *, goodsDetail from goods where goodsid = #{goodsid}
+    </select>
+
+    <!--带分类/搜索的分页-->
+    <select id="findByPageWithFilter" resultMap="gdMap">
+        select *, goodsDetail from goods
+        <where>
+            <if test="goodsSort != null and goodsSort != ''">
+                and goodsSort = #{goodsSort}
+            </if>
+            <if test="keyword != null and keyword != ''">
+                and goodsName like concat('%', #{keyword}, '%')
+            </if>
+        </where>
+        order by goodsid desc
+        limit #{start},#{size}
+    </select>
+
+    <!--带分类/搜索的总数-->
+    <select id="countWithFilter" resultType="int">
+        select count(*) from goods
+        <where>
+            <if test="goodsSort != null and goodsSort != ''">
+                and goodsSort = #{goodsSort}
+            </if>
+            <if test="keyword != null and keyword != ''">
+                and goodsName like concat('%', #{keyword}, '%')
+            </if>
+        </where>
+    </select>
+
+    <!--随机获取商品-->
+    <select id="findRandomGoods" resultMap="gdMap">
+        select *, goodsDetail from goods
+        <where>
+            <if test="goodsSort != null and goodsSort != ''">
+                and goodsSort = #{goodsSort}
+            </if>
+            <if test="keyword != null and keyword != ''">
+                and goodsName like concat('%', #{keyword}, '%')
+            </if>
+        </where>
+        order by rand() limit #{count}
+    </select>
+
+    <!--随机排序的分页查询-->
+    <select id="findByPageWithRandomOrder" resultMap="gdMap">
+        select *, goodsDetail from goods
+        <where>
+            <if test="goodsSort != null and goodsSort != ''">
+                and goodsSort = #{goodsSort}
+            </if>
+            <if test="keyword != null and keyword != ''">
+                and goodsName like concat('%', #{keyword}, '%')
+            </if>
+        </where>
+        order by rand() limit #{start},#{size}
+    </select>
+</mapper>

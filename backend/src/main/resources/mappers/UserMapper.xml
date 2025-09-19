@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="org.summer.dao.UserMapper">
+    <resultMap id="userMap" type="org.summer.entity.User">
+        <id property="uid" column="uid"/>
+        <result property="userName" column="userName"/>
+        <result property="password" column="password"/>
+        <result property="loginName" column="loginName"/>
+        <result property="babyAge" column="babyAge"/>
+        <result property="userAddress" column="userAddress"/>
+    </resultMap>
+
+    <!--增-->
+    <insert id="insert" parameterType="org.summer.entity.User">
+        insert into user(userName,password,loginName,babyAge,userAddress) values (#{userName},#{password},#{loginName},#{babyAge},#{userAddress})
+    </insert>
+
+    <!--删-->
+    <delete id="delete" parameterType="int">
+        delete from user where uid = #{uid}
+    </delete>
+
+    <!--改-->
+    <update id="update" parameterType="org.summer.entity.User">
+        update user set loginName = #{loginName},password = #{password},userName = #{userName},babyAge=#{babyAge},userAddress=#{userAddress} where uid = #{uid}
+    </update>
+
+    <!--查（所有）-->
+    <select id="findALL" resultMap="userMap">
+        select * from user
+    </select>
+
+    <!--查（分页）-->
+    <select id="findByPage" resultMap="userMap">
+        select * from user limit #{start},#{size}
+    </select>
+
+    <!--登录-->
+    <select id="chechUser" resultMap="userMap">
+        select * from user where loginName=#{loginName} and password=#{password}
+    </select>
+
+    <!--检查用户是否存在-->
+    <select id="checkUserExists" resultMap="userMap">
+        select * from user where loginName=#{loginName}
+    </select>
+
+    <!--更新用户地址-->
+    <update id="updateUserAddress">
+        update user set userAddress = #{userAddress} where uid = #{uid}
+    </update>
+
+</mapper>

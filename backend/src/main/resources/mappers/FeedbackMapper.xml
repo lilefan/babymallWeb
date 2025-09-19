@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="org.summer.dao.FeedbackMapper">
+    <resultMap id="fdMap" type="org.summer.entity.Feedback">
+        <id property="goodsid" column="goodsid"/>
+        <result property="userName" column="userName"/>
+        <result property="feedback" column="feedback"/>
+        <result property="feedbackTime" column="feedbackTime"/>
+    </resultMap>
+
+    <!--插入数据-->
+    <insert id="insert" parameterType="org.summer.entity.Feedback">
+        insert into feedback (goodsid,userName,feedback,feedbackTime) values (#{goodsid},#{userName},#{feedback},#{feedbackTime})
+    </insert>
+    <!--    删除数据-->
+    <delete id="delete" parameterType="int">
+        delete from feedback where goodsid = #{goodsid}
+    </delete>
+    <!--    根据商品ID和用户名删除数据-->
+    <delete id="deleteByGoodsIdAndUserName">
+        delete from feedback where goodsid = #{goodsid} and userName = #{userName}
+    </delete>
+    <!--    更新数据-->
+    <update id ="update" parameterType="org.summer.entity.Feedback">
+        update feedback set userName=#{userName},feedback=#{feedback},feedbackTime=#{feedbackTime} where goodsid=#{goodsid}
+    </update>
+
+    <!--查询所有-->
+    <select id="findAll" resultMap="fdMap">
+        select * from feedback
+    </select>
+
+    <!--根据商品ID查询评价-->
+    <select id="findByGoodsId" resultMap="fdMap">
+        select * from feedback where goodsid = #{goodsid} order by feedbackTime desc
+    </select>
+
+    <!--根据商品ID和用户名查询评价-->
+    <select id="findByGoodsIdAndUserName" resultMap="fdMap">
+        select * from feedback where goodsid = #{goodsid} and userName = #{userName}
+    </select>
+
+    <!--分页查询-->
+    <select id="findByPage" resultMap="fdMap">
+        select * from feedback limit #{start},#{size}
+    </select>
+</mapper>

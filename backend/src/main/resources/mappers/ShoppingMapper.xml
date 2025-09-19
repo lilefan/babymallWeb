@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="org.summer.dao.ShoppingMapper">
+    <resultMap id="shoppingMap" type="org.summer.entity.Shopping">
+        <id property="shoppingid" column="shoppingid"/>
+        <result property="goodsid" column="goodsid"/>
+        <result property="uid" column="uid"/>
+        <result property="goodsName" column="goodsName"/>
+        <result property="goodsPrice" column="goodsPrice"/>
+        <result property="count" column="count"/>
+        <result property="cover" column="cover"/>
+    </resultMap>
+
+    <!--修改数据-->
+    <update id="update" parameterType="org.summer.entity.Shopping">
+        update shopping set goodsid = #{goodsid}, uid = #{uid}, goodsName = #{goodsName}, goodsPrice = #{goodsPrice}, count = #{count}, cover = #{cover} where shoppingid = #{shoppingid}
+    </update>
+    <!--删除数据-->
+    <delete id="delete" parameterType="int">
+        delete from shopping where shoppingid = #{shoppingid}
+    </delete>
+    <!--插入数据-->
+    <insert id="insert" parameterType="org.summer.entity.Shopping">
+        insert into shopping (goodsid, uid, goodsName, goodsPrice, count, cover) values (#{goodsid}, #{uid}, #{goodsName}, #{goodsPrice}, #{count}, #{cover})
+    </insert>
+
+    <!--查询所有-->
+    <select id="findAll" resultMap="shoppingMap">
+        select * from shopping
+    </select>
+
+    <!--分页查询-->
+    <select id="findByPage" resultMap="shoppingMap">
+        select * from shopping limit #{start},#{size}
+    </select>
+
+    <!--根据用户ID查询购物车-->
+    <select id="findByUid" resultMap="shoppingMap">
+        select * from shopping where uid = #{uid}
+    </select>
+
+    <!--根据用户ID和商品ID查询购物车项-->
+    <select id="findByUidAndGoodsid" resultMap="shoppingMap">
+        select * from shopping where uid = #{uid} and goodsid = #{goodsid}
+    </select>
+
+    <!--更新购物车商品数量-->
+    <update id="updateCount">
+        update shopping set count = #{count} where shoppingid = #{shoppingid}
+    </update>
+
+    <!--删除用户购物车中的商品-->
+    <delete id="deleteByUidAndGoodsid">
+        delete from shopping where uid = #{uid} and goodsid = #{goodsid}
+    </delete>
+
+    <!--清空用户购物车-->
+    <delete id="deleteByUid">
+        delete from shopping where uid = #{uid}
+    </delete>
+
+</mapper>

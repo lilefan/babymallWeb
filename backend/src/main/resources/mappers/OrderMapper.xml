@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="org.summer.dao.OrderMapper">
+    <resultMap id="orderMap" type="org.summer.entity.Order">
+        <id property="orderid" column="orderid"/>
+        <result property="price" column="price"/>
+        <result property="createTime" column="createTime"/>
+        <result property="goodsid" column="goodsid"/>
+        <result property="count" column="count"/>
+        <result property="userName" column="userName"/>
+        <result property="status" column="status"/>
+    </resultMap>
+
+    <!--修改数据-->
+    <update id="update" parameterType="org.summer.entity.Order">
+        update `order` set price = #{price},createTime = #{createTime},goodsid = #{goodsid},count = #{count},userName = #{userName},status = #{status} where orderid = #{orderid}
+    </update>
+    <update id="updateStatusOnly" parameterType="org.summer.entity.Order">
+        update `order` set status = #{status} where orderid = #{orderid}
+    </update>
+    <!--删除数据-->
+    <delete id="delete" parameterType="int">
+        delete from `order` where orderid = #{orderid}
+    </delete>
+    <!--插入数据-->
+    <insert id="insert" parameterType="org.summer.entity.Order">
+        insert into `order` (price,createTime,goodsid,count,userName,status) values (#{price},#{createTime},#{goodsid},#{count},#{userName},#{status})
+    </insert>
+
+    <!--查询所有-->
+    <select id="findAll" resultMap="orderMap">
+        select * from `order`
+    </select>
+
+    <!--分页查询-->
+    <select id="findByPage" resultMap="orderMap">
+        select * from `order` limit #{start},#{size}
+    </select>
+
+    <!--按用户名查询订单-->
+    <select id="findByUserName" resultMap="orderMap">
+        select * from `order` where userName = #{userName}
+    </select>
+
+</mapper>
